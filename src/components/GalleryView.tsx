@@ -86,7 +86,7 @@ export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
         <div
           className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-15"
           style={{
-            backgroundImage: `url('/src/assets/images/splint_live_stage_1795982222716.jpg')`,
+            backgroundImage: `url('./src/assets/images/splint_live_stage_1795982222716.jpg')`,
           }}
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">

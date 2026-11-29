@@ -177,7 +177,7 @@ export default function AdmissionsView({
         <div
           className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-5"
           style={{
-            backgroundImage: `url('/src/assets/images/splint_pro_audio_gear_1795982223983.jpg')`,
+            backgroundImage: `url('./src/assets/images/splint_pro_audio_gear_1795982223983.jpg')`,
           }}
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">

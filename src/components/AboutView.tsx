@@ -108,7 +108,7 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
         <div
           className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-5"
           style={{
-            backgroundImage: `url('/src/assets/images/splint_studio_console_1795982222700.jpg')`,
+            backgroundImage: `url('./src/assets/images/splint_studio_console_1795982222700.jpg')`,
           }}
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">

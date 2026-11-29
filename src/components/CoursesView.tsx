@@ -71,7 +71,7 @@ export default function CoursesView({
       >
         <div
           className="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-5"
-          style={{ backgroundImage: `url('${currentDivision.imageUrl}')` }}
+          style={{ backgroundImage: `url('${currentDivision.imageUrl.replace(/^\/src\/assets\//, "./src/assets/")}')` }}
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">
           <span className="text-[#168BFF] font-bold uppercase tracking-[0.35em] text-xs">

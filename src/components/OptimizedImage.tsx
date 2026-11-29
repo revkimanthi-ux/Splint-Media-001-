@@ -25,9 +25,13 @@ export function OptimizedImage({
 
   useEffect(() => {
     let finalSrc = src;
-    if (src.includes("images.unsplash.com")) {
+    if (finalSrc.startsWith("/src/assets/")) {
+      const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || "./";
+      finalSrc = `${base.endsWith("/") ? base : base + "/"}${finalSrc.slice(1)}`;
+    }
+    if (finalSrc.includes("images.unsplash.com")) {
       try {
-        const url = new URL(src);
+        const url = new URL(finalSrc);
         url.searchParams.set("q", "50");
         url.searchParams.set("auto", "format");
         if (!url.searchParams.has("w")) {
@@ -35,7 +39,7 @@ export function OptimizedImage({
         }
         finalSrc = url.toString();
       } catch {
-        finalSrc = src;
+        // Keep original URL on parse failure
       }
     }
 

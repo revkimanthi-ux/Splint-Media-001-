@@ -187,7 +187,7 @@ export default function Footer({
             {/* Direct Quote & WhatsApp Card */}
             <div className="mt-3 relative rounded border border-[#7A1C2E]/60 h-24 overflow-hidden bg-[#111722]">
               <img
-                src="/src/assets/images/splint_studio_console_1795982222700.jpg"
+                src="./src/assets/images/splint_studio_console_1795982222700.jpg"
                 alt="SPLINT MEDIA Production Console"
                 loading="lazy"
                 decoding="async"

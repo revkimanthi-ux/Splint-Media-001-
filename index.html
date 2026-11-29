@@ -40,37 +40,46 @@
     </script>
 
     <script>
-      // Friendly fallback to prevent blank screen when opened via file:// protocol
+      // Friendly fallback when opened via file:// or served unbuilt from a static GitHub branch
+      function renderSplashFallback(reason) {
+        const rootEl = document.getElementById('root');
+        if (!rootEl || rootEl.childElementCount > 0) return;
+        const isFile = reason === 'file';
+        rootEl.innerHTML = `
+          <div style="font-family: system-ui, -apple-system, sans-serif; max-width: 620px; margin: 8% auto; padding: 36px; border-radius: 16px; background: #111722; color: #ffffff; border: 2px solid #168BFF; border-top: 4px solid #7A1C2E; box-shadow: 0 15px 40px rgba(0,0,0,0.6); text-align: center; line-height: 1.6;">
+            <h2 style="color: #39A1FF; margin-top: 0; font-size: 24px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;">SPLINT MEDIA Portal</h2>
+            <p style="font-size: 14px; color: #E8EDF4; margin-bottom: 24px; font-weight: 300;">
+              ${isFile
+                ? 'You opened this file directly via <code>file://</code>. Browsers require a local dev server or built web host to run React modules.'
+                : 'This repository was served without building the production <code>dist/</code> bundle first (for example, GitHub Pages set to the raw branch instead of GitHub Actions).'
+              }
+            </p>
+            <div style="text-align: left; background: rgba(255,255,255,0.04); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
+              <p style="margin-top: 0; font-weight: 700; color: #39A1FF; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px;">How to publish &amp; run properly:</p>
+              <ol style="padding-left: 20px; font-size: 13px; color: #E8EDF4; margin-bottom: 0; line-height: 1.8;">
+                ${isFile
+                  ? '<li>Install <a href="https://nodejs.org/" target="_blank" style="color: #39A1FF; text-decoration: underline;">Node.js</a>, then run <code>npm install</code> and <code>npm run dev</code>.</li>'
+                  : '<li>On <strong>GitHub Pages</strong>: open <strong>Settings &rarr; Pages &rarr; Source</strong> and select <strong>GitHub Actions</strong> (uses the included <code>.github/workflows/deploy.yml</code>).</li><li>On <strong>Netlify / Vercel</strong>: set Build command to <code>npm run build</code> and Publish directory to <code>dist</code>.</li>'
+                }
+              </ol>
+            </div>
+          </div>
+        `;
+      }
+
       if (window.location.protocol === 'file:') {
-        document.addEventListener('DOMContentLoaded', () => {
-          const rootEl = document.getElementById('root');
-          if (rootEl) {
-            rootEl.innerHTML = `
-              <div style="font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 8% auto; padding: 40px; border-radius: 16px; background: #111722; color: #ffffff; border: 2px solid #168BFF; box-shadow: 0 15px 40px rgba(0,0,0,0.6); text-align: center; line-height: 1.6;">
-                <h2 style="color: #39A1FF; margin-top: 0; font-size: 26px; font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase;">SPLINT MEDIA Portal</h2>
-                <p style="font-size: 15px; color: #E8EDF4; margin-bottom: 28px; font-weight: 300;">
-                  You opened this file directly from your local system (using the <code>file://</code> protocol). 
-                  Modern web browsers block React applications and ES modules from loading locally for security reasons (CORS policy).
-                </p>
-                
-                <div style="text-align: left; background: rgba(255,255,255,0.04); padding: 24px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);">
-                  <p style="margin-top: 0; font-weight: 700; color: #39A1FF; font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">How to start the application:</p>
-                  <ol style="padding-left: 20px; font-size: 13px; color: #E8EDF4; margin-bottom: 0; line-height: 1.8;">
-                    <li style="margin-bottom: 10px;">Ensure you have <a href="https://nodejs.org/" target="_blank" style="color: #39A1FF; text-decoration: underline; font-weight: 600;">Node.js</a> installed on your machine.</li>
-                    <li style="margin-bottom: 10px;">Open your terminal or command prompt inside this project folder.</li>
-                    <li style="margin-bottom: 10px;">Run <strong><code style="background: rgba(0,0,0,0.3); padding: 3px 6px; border-radius: 4px; font-family: monospace; color: #39A1FF;">npm install</code></strong> to download the required packages.</li>
-                    <li style="margin-bottom: 10px;">Start the app using <strong><code style="background: rgba(0,0,0,0.3); padding: 3px 6px; border-radius: 4px; font-family: monospace; color: #39A1FF;">npm run dev</code></strong>.</li>
-                    <li>Open <strong><a href="http://localhost:3000" target="_blank" style="color: #39A1FF; text-decoration: underline; font-weight: 600;">http://localhost:3000</a></strong> in your browser to run the app.</li>
-                  </ol>
-                </div>
-              </div>
-            `;
+        document.addEventListener('DOMContentLoaded', () => renderSplashFallback('file'));
+      } else {
+        window.addEventListener('error', (event) => {
+          const target = event.target;
+          if (target && target.tagName === 'SCRIPT' && target.src && target.src.includes('main.tsx')) {
+            renderSplashFallback('unbuilt');
           }
-        });
+        }, true);
       }
     </script>
   </head>
-  <body>
+  <body style="background-color: #111722; color: #ffffff; margin: 0;">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
