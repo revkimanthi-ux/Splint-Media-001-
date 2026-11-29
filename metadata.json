@@ -1,0 +1,6 @@
+{
+  "name": "SPLINT MEDIA",
+  "description": "SPLINT MEDIA – Media, IT & Entertainment Solutions. Integrated music recording & production, computer & IT solutions, pro audio equipment sales & hire, live recording, and event production.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

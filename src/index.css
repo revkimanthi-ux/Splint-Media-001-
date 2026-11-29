@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-black: #080B10;
+  --color-brand-charcoal: #111722;
+  --color-brand-blue: #168BFF;
+  --color-brand-blue-bright: #39A1FF;
+  --color-brand-maroon: #7A1C2E;
+  --color-brand-maroon-bright: #9E2A3B;
+  --color-brand-grey: #E8EDF4;
+  --color-brand-navy: #111722;
+  --color-brand-gold: #168BFF;
+}
+
+/* Custom background color scrollbar and smooth experience */
+html, body {
+  font-family: var(--font-sans);
+  background-color: #111722;
+  color: #FFFFFF;
+  scroll-behavior: smooth;
+}
+
+/* Layout animations */
+.page-enter {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style for custom scrollbar matching SPLINT MEDIA palette */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080B10;
+}
+::-webkit-scrollbar-thumb {
+  background: #168BFF;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #39A1FF;
+}
