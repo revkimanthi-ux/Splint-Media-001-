@@ -20,12 +20,12 @@ interface ContactViewProps {
 }
 
 const ENQUIRY_CATEGORIES = [
-  "Music production",
+  "Music, live recording & media",
   "Computer repairs and sales",
   "Sound equipment sales",
   "Sound system hire",
-  "Live recording",
   "Event management",
+  "Graphic & web design, printing & publishing",
   "General enquiry",
 ];
 
@@ -37,7 +37,7 @@ export default function ContactView({
     name: "",
     email: "",
     phone: "",
-    subject: "Music production",
+    subject: "Music, live recording & media",
     message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -72,9 +72,9 @@ export default function ContactView({
     <div className="w-full page-enter bg-[#111722]">
       <SEOHead
         title="Contact & Customer Enquiries • SPLINT MEDIA"
-        description="Contact SPLINT MEDIA for music production, computer repairs and sales, sound equipment sales, sound system hire, live recording, and event management enquiries."
+        description="Contact SPLINT MEDIA for music and live media recording, computer repairs and sales, sound equipment sales and hire, event management, and graphic & web design, printing and publishing."
         canonicalPath="/contact"
-        keywords="Contact SPLINT MEDIA, Music Production Enquiry, Sound System Hire Quote, Computer Repair Support, Event Management Quote"
+        keywords="Contact SPLINT MEDIA, Music and Live Recording Enquiry, Sound System Hire Quote, Computer Repair Support, Event Management Quote, Graphic Design Printing Publishing"
         schema={breadcrumbSchema}
       />
 
@@ -98,7 +98,7 @@ export default function ContactView({
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">
           <span className="text-[#39A1FF] font-bold uppercase tracking-widest text-xs">
-            WE CREATE. WE CONNECT. WE DELIVER.
+            We Connect. We Create. We Deliver.
           </span>
           <h1
             id="contact-page-heading"
@@ -108,9 +108,9 @@ export default function ContactView({
           </h1>
           <div className="w-20 h-1 bg-gradient-to-r from-[#7A1C2E] via-[#168BFF] to-[#39A1FF] rounded mt-1" />
           <p className="text-sm md:text-base text-[#E8EDF4]/80 max-w-2xl mt-2 font-light leading-relaxed">
-            Reach out for studio bookings, computer repairs and sales, pro audio
-            equipment quotes, sound system hire, live recording, or turnkey
-            event production.
+            Reach out for studio and live recording, computer repairs and sales,
+            pro audio quotes, sound system hire, turnkey event production, or
+            graphic &amp; web design, printing and publishing.
           </p>
         </div>
       </section>
@@ -343,7 +343,7 @@ export default function ContactView({
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    placeholder="Tell us about your recording project, computer repair, equipment purchase, sound system hire, or event requirements..."
+                    placeholder="Tell us about your recording or livestream project, computer repair, sound system hire, event requirements, or graphic, web & print publishing brief..."
                     className="bg-[#111722] border border-white/15 focus:border-[#168BFF] text-white text-xs px-3 py-2.5 rounded-md focus:outline-none resize-none"
                   />
                 </div>
@@ -407,7 +407,7 @@ export default function ContactView({
                         name: "",
                         email: "",
                         phone: "",
-                        subject: "Music production",
+                        subject: "Music, live recording & media",
                         message: "",
                       });
                     }}

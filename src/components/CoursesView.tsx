@@ -85,9 +85,10 @@ export default function CoursesView({
           </h1>
           <div className="w-20 h-1 bg-gradient-to-r from-[#7A1C2E] via-[#168BFF] to-[#39A1FF] rounded mt-2" />
           <p className="text-xs md:text-sm text-[#111722]/80 max-w-2xl mt-4 font-medium leading-relaxed">
-            Explore our five core business divisions spanning studio music
-            production, computer and IT solutions, sound system sales and hire,
-            live recording, and full-scale event production.
+            Explore our five core business divisions spanning music, live
+            recording and media production, computer and IT solutions, sound
+            system sales and hire, event production, and graphic &amp; web
+            design, printing and publishing.
           </p>
         </div>
       </section>
@@ -160,7 +161,9 @@ export default function CoursesView({
                     ? "it"
                     : currentDivision.id.includes("sound")
                     ? "audio"
-                    : currentDivision.id.includes("live")
+                    : currentDivision.id.includes("design")
+                    ? "design"
+                    : currentDivision.id.includes("event")
                     ? "video"
                     : "music"
                 }
@@ -202,7 +205,7 @@ export default function CoursesView({
                     Service Standard
                   </span>
                   <span className="text-xs font-bold text-white uppercase tracking-wider mt-1.5 block">
-                    WE CREATE. WE CONNECT. WE DELIVER.
+                    We Connect. We Create. We Deliver.
                   </span>
                 </div>
               </div>

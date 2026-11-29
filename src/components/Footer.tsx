@@ -1,6 +1,7 @@
 import React from "react";
 import { Page, HeaderConfig } from "../types";
 import { SplintMediaLogo } from "./Navigation";
+import { OptimizedImage } from "./OptimizedImage";
 import {
   Phone,
   Mail,
@@ -53,13 +54,13 @@ export default function Footer({
             />
           </div>
           <p className="text-xs text-[#E8EDF4]/75 leading-relaxed font-light mt-1">
-            SPLINT MEDIA is a professional company providing integrated media
-            production, music recording, computer and IT solutions, professional
-            audio equipment sales and sound system hire, live recording, and
-            event management services.
+            SPLINT MEDIA is a professional company providing music, live
+            recording and media production, computer and IT solutions,
+            professional audio equipment sales and sound system hire, event
+            management, and graphic &amp; web design, printing and publishing.
           </p>
           <p className="text-[10px] font-extrabold tracking-[0.25em] text-[#39A1FF] uppercase">
-            WE CREATE. WE CONNECT. WE DELIVER.
+            We Connect. We Create. We Deliver.
           </p>
           <div className="flex items-center gap-3 mt-1">
             <a
@@ -105,9 +106,6 @@ export default function Footer({
                 { label: "Our Services", page: "services" as Page, path: "/services" },
                 { label: "Products & Equipment Hire", page: "products" as Page, path: "/products" },
                 { label: "Our Portfolio", page: "portfolio" as Page, path: "/portfolio" },
-                { label: "News & Updates", page: "news" as Page, path: "/news" },
-                { label: "FAQ Knowledge Base", page: "faq" as Page, path: "/faq" },
-                { label: "HTML Sitemap", page: "sitemap" as Page, path: "/sitemap" },
                 { label: "Contact Us", page: "contact" as Page, path: "/contact" },
               ].map((link) => (
                 <li key={link.page}>
@@ -132,11 +130,11 @@ export default function Footer({
           <nav aria-label="Footer Business Divisions">
             <ul className="flex flex-col gap-2.5 text-xs">
               {[
-                { name: "Music Recording & Production", id: "music-production", path: "/services/music-production" },
+                { name: "Music, Live Recording & Media", id: "music-production", path: "/services/music-production" },
                 { name: "Computer Solutions & IT", id: "computer-it", path: "/services/computer-it" },
                 { name: "Sound Systems & Pro Audio", id: "sound-systems", path: "/services/sound-systems" },
-                { name: "Live Recording & Media", id: "live-recording", path: "/services/live-recording" },
                 { name: "Event Management & Production", id: "event-management", path: "/services/event-management" },
+                { name: "Design, Web, Print & Publishing", id: "design-printing", path: "/services/design-printing" },
               ].map((div) => (
                 <li key={div.id}>
                   <a
@@ -186,15 +184,14 @@ export default function Footer({
 
             {/* Direct Quote & WhatsApp Card */}
             <div className="mt-3 relative rounded border border-[#7A1C2E]/60 h-24 overflow-hidden bg-[#111722]">
-              <img
+              <OptimizedImage
                 src="./src/assets/images/splint_studio_console_1795982222700.jpg"
                 alt="SPLINT MEDIA Production Console"
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover opacity-40"
+                category="music"
+                sizes="320px"
+                className="opacity-40"
               />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#080B10]/70 via-[#1d0c13]/55 to-[#080B10]/70 flex items-center justify-center gap-2 px-3">
+              <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#080B10]/70 via-[#1d0c13]/55 to-[#080B10]/70 flex items-center justify-center gap-2 px-3">
                 <a
                   href="/contact"
                   onClick={(e) => handleNavClick("contact", "/contact", e)}
@@ -229,30 +226,8 @@ export default function Footer({
               CMS Portal
             </a>
           </p>
-          <div className="flex items-center gap-4">
-            <a
-              href="/sitemap"
-              onClick={(e) => handleNavClick("sitemap", "/sitemap", e)}
-              className="hover:text-[#39A1FF] transition-colors"
-            >
-              HTML Sitemap
-            </a>
-            <span>•</span>
-            <a
-              href="/faq"
-              onClick={(e) => handleNavClick("faq", "/faq", e)}
-              className="hover:text-[#39A1FF] transition-colors"
-            >
-              FAQ
-            </a>
-            <span>•</span>
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              className="hover:text-[#39A1FF] transition-colors"
-            >
-              XML Sitemap
-            </a>
+          <div className="flex items-center gap-3 text-[#39A1FF]">
+            <span>We Connect. We Create. We Deliver.</span>
           </div>
         </div>
       </div>

@@ -1,62 +1,19 @@
-import { useState, useEffect } from "react";
 import { Page } from "../types";
-import { DIVISIONS_DATA, TESTIMONIALS_DATA, NEWS_DATA } from "../data";
+import { DIVISIONS_DATA, TESTIMONIALS_DATA } from "../data";
 import { CheckCircle, Speaker } from "lucide-react";
 import HeroCarousel from "./HeroCarousel";
 import { OptimizedImage } from "./OptimizedImage";
 import SEOHead from "./SEOHead";
-import FAQSection, { generateFAQSchema } from "./FAQSection";
 
 interface HomeViewProps {
   setCurrentPage: (page: Page) => void;
   setSelectedCourseId: (id: string) => void;
 }
 
-const HOME_FAQS = [
-  {
-    question: "What services does SPLINT MEDIA provide?",
-    answer:
-      "SPLINT MEDIA operates five integrated divisions: Music Recording & Production, Computer Solutions & IT, Sound Systems & Professional Audio, Live Recording & Media Production, and Event Management & Production.",
-  },
-  {
-    question: "Does SPLINT MEDIA offer both equipment sales and equipment hire?",
-    answer:
-      "Yes. SPLINT MEDIA provides BOTH Equipment Sales (computers, laptops, accessories, studio recording gear, audio interfaces, digital mixing consoles, PA speakers, subwoofers, amplifiers, microphones, studio monitors) and Equipment Hire for sound systems, live recording, and event production.",
-  },
-  {
-    question: "Can I book SPLINT MEDIA for live concert, church, or corporate event production?",
-    answer:
-      "Yes. Our Live Recording and Event Management divisions handle multitrack live audio recording, video production, livestreaming, video switching, stage management, and complete sound and lighting coordination.",
-  },
-  {
-    question: "How do I request pricing, equipment availability, or book a studio session?",
-    answer:
-      "Visit our Products & Hire page or Contact page to submit a tailored quote request, upload an event specification or tech rider, or send an instant WhatsApp enquiry to our team.",
-  },
-];
-
 export default function HomeView({
   setCurrentPage,
   setSelectedCourseId,
 }: HomeViewProps) {
-  const [newsPosts, setNewsPosts] = useState(NEWS_DATA);
-
-  useEffect(() => {
-    fetch("/api/news")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch news");
-        return res.json();
-      })
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setNewsPosts(data);
-        }
-      })
-      .catch((err) =>
-        console.warn("Using default static news in HomeView:", err)
-      );
-  }, []);
-
   const handleDivisionClick = (divisionId: string) => {
     setSelectedCourseId(divisionId);
     setCurrentPage("services");
@@ -68,16 +25,23 @@ export default function HomeView({
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const faqSchema = generateFAQSchema(HOME_FAQS);
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "SPLINT MEDIA",
+    slogan: "We Connect. We Create. We Deliver.",
+    description:
+      "TECHNOLOGY MEETS CREATIVITY. Media, IT & Entertainment Solutions across Music & Live Media Production, Computer Solutions & IT, Sound Systems & Pro Audio, Event Management, and Graphic & Web Design, Printing & Publishing.",
+  };
 
   return (
     <div className="w-full page-enter bg-[#111722]">
       <SEOHead
         title="SPLINT MEDIA • Media, IT & Entertainment Solutions"
-        description="TECHNOLOGY MEETS CREATIVITY. From professional music production and sound engineering to computer solutions, equipment sales, sound system hire and event production, SPLINT MEDIA delivers."
+        description="TECHNOLOGY MEETS CREATIVITY. We Connect. We Create. We Deliver. Music & live media production, IT solutions, sound system hire & sales, event production, and design & printing."
         canonicalPath="/"
-        keywords="SPLINT MEDIA, Music Production, Computer Solutions, Sound System Hire, Pro Audio Sales, Live Recording, Video Production, Event Management"
-        schema={faqSchema}
+        keywords="SPLINT MEDIA, Music Production, Live Recording, Video Production, Computer Solutions, Sound System Hire, Pro Audio Sales, Event Management, Graphic Design, Web Design, Printing and Publishing"
+        schema={organizationSchema}
       />
 
       {/* Visually Hidden H1 for Accessibility & SEO */}
@@ -134,7 +98,7 @@ export default function HomeView({
           <div className="text-left md:text-right text-[10px] text-white/75 leading-relaxed tracking-wider font-semibold border-t md:border-t-0 border-white/10 pt-4 md:pt-0 w-full md:w-auto">
             SPLINT MEDIA — MEDIA, IT & ENTERTAINMENT SOLUTIONS
             <br />
-            <span className="text-[#39A1FF]">WE CREATE. WE CONNECT. WE DELIVER.</span>
+            <span className="text-[#39A1FF]">WE CONNECT. WE CREATE. WE DELIVER.</span>
           </div>
         </div>
       </section>
@@ -244,20 +208,20 @@ export default function HomeView({
             <div className="flex flex-col gap-6 mt-4">
               {[
                 {
-                  title: "Music Recording, Mixing & Mastering",
-                  desc: "Acoustic studio control rooms for vocal tracking, custom composition, sound design, commercial jingles, and release-ready mastering.",
+                  title: "Music, Live Recording & Media Production",
+                  desc: "Acoustic studio vocal recording, mixing, mastering, and jingles combined with live multitrack concert capture, multi-camera video switching, and livestreaming.",
                 },
                 {
                   title: "Computer Repairs, Upgrades & IT Solutions",
                   desc: "Fast desktop and laptop servicing, hardware upgrades, OS and software installation, structured networking, and IT consultancy.",
                 },
                 {
-                  title: "Equipment Sales & Professional Sound Hire",
-                  desc: "Both outright pro audio & computer sales and turnkey sound system hire featuring digital consoles, speakers, subwoofers, amplifiers, and wireless mics.",
+                  title: "Equipment Sales, Sound Hire & Event Production",
+                  desc: "Both outright pro audio & computer sales and turnkey sound system hire with stage management and lighting coordination.",
                 },
                 {
-                  title: "Live Recording, Video & Event Production",
-                  desc: "Multitrack live capture, multi-camera video switching, livestreaming, stage management, and complete technical coordination for every event.",
+                  title: "Graphic & Web Design, Printing & Publishing",
+                  desc: "Brand identity, custom websites, large-format banners, commercial printing, brochures, magazines, and book publishing.",
                 },
               ].map((point, idx) => (
                 <div key={idx} className="flex gap-4 items-start">
@@ -418,81 +382,6 @@ export default function HomeView({
               </div>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* EMBEDDED FAQ ACCORDION */}
-      <FAQSection
-        title="Frequently Asked Questions About SPLINT MEDIA"
-        subtitle="Quick answers covering studio recording, computer & IT solutions, pro audio equipment sales, sound system hire, and event production."
-        faqs={HOME_FAQS}
-        idPrefix="home-faq"
-      />
-
-      {/* 6. LATEST UPDATES & PRODUCTION SHOWCASE */}
-      <section
-        aria-labelledby="latest-news-heading"
-        className="bg-[#111722] py-20 px-6 md:px-12"
-      >
-        <div className="max-w-7xl mx-auto flex flex-col gap-12">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-            <div className="flex flex-col items-start gap-3 text-left">
-              <span className="text-[#39A1FF] font-bold uppercase tracking-widest text-xs">
-                Studio, Tech & Event Highlights
-              </span>
-              <h2
-                id="latest-news-heading"
-                className="font-sans font-extrabold text-3xl sm:text-4xl text-white tracking-tight leading-none uppercase"
-              >
-                Latest News & Updates
-              </h2>
-              <div className="w-20 h-1 bg-gradient-to-r from-[#9E2A3B] via-[#168BFF] to-[#39A1FF] rounded" />
-            </div>
-            <button
-              onClick={() => handleNavClick("news")}
-              className="bg-transparent hover:bg-[#168BFF]/15 text-[#39A1FF] font-bold uppercase text-xs tracking-widest px-8 py-3.5 border border-[#168BFF] transition-all cursor-pointer rounded"
-            >
-              View All Updates
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {newsPosts.slice(0, 3).map((post) => (
-              <article
-                key={post.id}
-                className="bg-[#080B10]/70 border border-white/10 hover:border-[#168BFF] overflow-hidden flex flex-col group transition-all duration-300 rounded"
-              >
-                <div className="h-48 w-full relative overflow-hidden bg-black/20">
-                  <OptimizedImage
-                    src={post.imageUrl}
-                    alt={`${post.title} - SPLINT MEDIA`}
-                    category="general"
-                    className="group-hover:scale-105 transition-transform duration-300 filter brightness-90"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#7A1C2E]/90 border border-white/15 text-white font-bold text-[9px] uppercase tracking-wider px-2.5 py-1">
-                    {post.category}
-                  </div>
-                </div>
-                <div className="p-6 flex-1 flex flex-col text-left items-start">
-                  <time className="text-[10px] text-white/60 mb-2 font-mono">
-                    {post.date.toUpperCase()}
-                  </time>
-                  <h3 className="font-extrabold text-base text-white line-clamp-2 leading-snug group-hover:text-[#39A1FF] transition-colors mb-3 uppercase tracking-wide">
-                    {post.title}
-                  </h3>
-                  <p className="text-xs text-[#E8EDF4]/70 line-clamp-3 leading-relaxed mb-6 font-light">
-                    {post.summary}
-                  </p>
-                  <button
-                    onClick={() => handleNavClick("news")}
-                    className="mt-auto text-xs font-bold text-[#39A1FF] hover:underline cursor-pointer tracking-wider uppercase"
-                  >
-                    Read Full Article →
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
     </div>

@@ -18,7 +18,8 @@ type FilterValue =
   | "installations"
   | "live-recording"
   | "video-production"
-  | "event-management";
+  | "event-management"
+  | "design-printing";
 
 export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
   const [filter, setFilter] = useState<FilterValue>("all");
@@ -52,6 +53,7 @@ export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
     { label: "Live Event Recordings", value: "live-recording" },
     { label: "Video Productions", value: "video-production" },
     { label: "Event Management", value: "event-management" },
+    { label: "Design, Web & Print", value: "design-printing" },
   ];
 
   const getCategoryLabel = (cat: string) => {
@@ -68,9 +70,9 @@ export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
     <div className="w-full page-enter bg-[#111722]">
       <SEOHead
         title="Our Portfolio & Projects • SPLINT MEDIA"
-        description="Explore SPLINT MEDIA's portfolio showcasing music productions, studio recording projects, live sound projects, equipment installations, live event recordings, video productions, and event management."
+        description="Explore SPLINT MEDIA's portfolio showcasing music and live recording projects, live sound setups, equipment installations, video productions, event management, and graphic, web & print publishing."
         canonicalPath="/portfolio"
-        keywords="SPLINT MEDIA Portfolio, Music Production Projects, Live Sound Projects, Equipment Installations, Video Production, Event Management"
+        keywords="SPLINT MEDIA Portfolio, Music Production Projects, Live Sound Projects, Equipment Installations, Video Production, Event Management, Graphic and Web Design, Printing and Publishing"
         schema={breadcrumbSchema}
       />
 
@@ -91,16 +93,16 @@ export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">
           <span className="text-[#39A1FF] font-bold uppercase tracking-widest text-xs">
-            Studio, Audio, IT & Live Productions
+            Studio, Audio, IT, Events &amp; Creative Print
           </span>
           <h1 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-white tracking-tight leading-none uppercase">
             OUR PORTFOLIO
           </h1>
           <div className="w-20 h-1 bg-gradient-to-r from-[#7A1C2E] via-[#168BFF] to-[#39A1FF] rounded mt-1" />
           <p className="text-sm md:text-base text-[#E8EDF4]/80 max-w-2xl mt-2 font-light">
-            Explore selected music productions, recording sessions, live sound
-            deployments, equipment installations, live recordings, video
-            productions, and turnkey event management projects.
+            Explore selected music productions, live recordings, sound
+            deployments, equipment installations, video productions, turnkey
+            event management, and graphic, web &amp; print publishing work.
           </p>
         </div>
       </section>
@@ -140,6 +142,8 @@ export default function GalleryView({ setCurrentPage }: GalleryViewProps) {
                       ? "music"
                       : item.category.includes("sound") || item.category.includes("install")
                       ? "audio"
+                      : item.category.includes("design")
+                      ? "design"
                       : "video"
                   }
                   className="group-hover:scale-105 transition-transform duration-500 filter brightness-95"

@@ -2,7 +2,7 @@
   "adminPasscode": "splint2026",
   "headerConfig": {
     "tel": "+254 000 000 000",
-    "admissionsOpen": "WE CREATE. WE CONNECT. WE DELIVER.",
+    "admissionsOpen": "We Connect. We Create. We Deliver.",
     "email": "info@splintmedia.example",
     "address": "Studio & Office Address (Update in Admin CMS)",
     "facebook": "https://facebook.com",
@@ -16,15 +16,15 @@
     {
       "id": "slide-1",
       "title": "TECHNOLOGY MEETS CREATIVITY.",
-      "subtitle": "From professional music production and sound engineering to computer solutions, equipment sales, sound system hire and event production, SPLINT MEDIA delivers the technology, creativity and expertise that bring ideas to life.",
+      "subtitle": "From professional music and live media production to computer solutions, equipment sales, sound system hire, event production, and graphic & web design, printing and publishing, SPLINT MEDIA brings ideas to life.",
       "imageUrl": "/src/assets/images/splint_studio_console_1795982222700.jpg",
       "ctaText": "EXPLORE OUR SERVICES",
       "ctaPage": "services"
     },
     {
       "id": "slide-2",
-      "title": "MUSIC RECORDING & PRODUCTION",
-      "subtitle": "Precision vocal recording, music arrangement, mixing, mastering, sound design, and commercial jingles engineered for broadcast-ready impact.",
+      "title": "MUSIC, LIVE RECORDING & MEDIA PRODUCTION",
+      "subtitle": "Studio vocal and music recording, mixing and mastering paired with live multitrack concert, church and conference recording, video production, and livestreaming.",
       "imageUrl": "/src/assets/images/splint_mic_interface_1795982224324.jpg",
       "ctaText": "EXPLORE OUR SERVICES",
       "ctaPage": "services"
@@ -47,51 +47,19 @@
     },
     {
       "id": "slide-5",
-      "title": "LIVE RECORDING & MEDIA PRODUCTION",
-      "subtitle": "Live multitrack audio recording, concert and church service capture, video production, multi-camera switching, livestreaming, and event photography.",
-      "imageUrl": "/src/assets/images/splint_video_production_1795982223519.jpg",
+      "title": "EVENT MANAGEMENT & PRODUCTION",
+      "subtitle": "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
+      "imageUrl": "/src/assets/images/splint_live_stage_1795982222716.jpg",
       "ctaText": "OUR PORTFOLIO",
       "ctaPage": "portfolio"
     },
     {
       "id": "slide-6",
-      "title": "EVENT MANAGEMENT & PRODUCTION",
-      "subtitle": "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
-      "imageUrl": "/src/assets/images/splint_live_stage_1795982222716.jpg",
-      "ctaText": "GET A QUOTE",
-      "ctaPage": "contact"
-    }
-  ],
-  "news": [
-    {
-      "id": "news-1",
-      "title": "Integrated Sound System Hire & Pro Audio Sales Expansion",
-      "date": "November 15, 2026",
-      "category": "Announcement",
-      "summary": "SPLINT MEDIA expands its inventory of digital mixing consoles, PA speakers, subwoofers, amplifiers, and wireless systems for both outright sales and event hire.",
-      "content": "SPLINT MEDIA continues to bridge technology and creativity by expanding our professional audio division. Clients can now source studio monitors, audio interfaces, condenser and wireless microphones, power amplifiers, and digital mixing consoles for permanent purchase or book turnkey sound system hire packages with full technical engineering support.",
-      "imageUrl": "/src/assets/images/splint_pro_audio_gear_1795982223983.jpg",
-      "tags": ["ProAudio", "EquipmentHire", "EquipmentSales"]
-    },
-    {
-      "id": "news-2",
-      "title": "Multi-Camera Livestreaming & Live Multitrack Capture Suite",
-      "date": "October 28, 2026",
-      "category": "News",
-      "summary": "Our Live Recording & Media Production team now deploys synchronized multitrack audio and multi-camera video switching for conferences, concerts, and church services.",
-      "content": "Live events deserve broadcast-grade reliability. SPLINT MEDIA's mobile live production rig integrates isolated multitrack audio capture with multi-camera video switching and dedicated broadcast mixing for corporate summits, concerts, and church services.",
-      "imageUrl": "/src/assets/images/splint_video_production_1795982223519.jpg",
-      "tags": ["LiveRecording", "Livestreaming", "VideoProduction"]
-    },
-    {
-      "id": "news-3",
-      "title": "Studio Upgrades, Workstation Servicing & Commercial Audio Production",
-      "date": "October 10, 2026",
-      "category": "Event",
-      "summary": "Combining our IT Engineering lab and Music Production studio to keep creators, studios, and businesses operating at peak performance.",
-      "content": "At SPLINT MEDIA, our Computer Solutions & IT division works hand-in-hand with our Music Recording & Production team. Beyond desktop and laptop repairs, SSD/RAM upgrades, OS setup, and office networking, we supply studio-ready computers, accessories, and peripherals.",
-      "imageUrl": "/src/assets/images/splint_it_workstation_1795982223206.jpg",
-      "tags": ["ITSolutions", "MusicProduction", "TechnologyMeetsCreativity"]
+      "title": "GRAPHIC & WEB DESIGN, PRINTING & PUBLISHING",
+      "subtitle": "Brand identity, responsive web design, corporate publications, brochures, large-format banners, commercial printing, and full-service publishing.",
+      "imageUrl": "/src/assets/images/splint_design_printing_1795987282930.jpg",
+      "ctaText": "EXPLORE OUR SERVICES",
+      "ctaPage": "services"
     }
   ],
   "gallery": [
@@ -153,6 +121,14 @@
     },
     {
       "id": "g8",
+      "title": "Brand Identity, Web Design & Print Publishing",
+      "category": "design-printing",
+      "description": "Responsive web portal design alongside commercial brochure, magazine, and large-format banner print production.",
+      "clientOrVenue": "Creative & Publishing Studio",
+      "imageUrl": "/src/assets/images/splint_design_printing_1795987282930.jpg"
+    },
+    {
+      "id": "g9",
       "title": "Enterprise Workstation & Network Deployment",
       "category": "installations",
       "description": "Custom desktop hardware upgrades, OS provisioning, and structured studio/office network rack configuration.",

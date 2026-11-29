@@ -78,10 +78,15 @@ export default function HeroCarousel({
         setSelectedCourseId("computer-it");
       } else if (titleLower.includes("sound") || titleLower.includes("audio")) {
         setSelectedCourseId("sound-systems");
-      } else if (titleLower.includes("live") || titleLower.includes("media")) {
-        setSelectedCourseId("live-recording");
       } else if (titleLower.includes("event")) {
         setSelectedCourseId("event-management");
+      } else if (
+        titleLower.includes("graphic") ||
+        titleLower.includes("web") ||
+        titleLower.includes("print") ||
+        titleLower.includes("publish")
+      ) {
+        setSelectedCourseId("design-printing");
       } else {
         setSelectedCourseId("music-production");
       }
@@ -151,11 +156,15 @@ export default function HeroCarousel({
                   <OptimizedImage
                     src={activeSlide.imageUrl}
                     alt={activeSlide.title}
+                    priority={currentIndex === 0}
                     category={
                       activeSlide.title.toLowerCase().includes("computer")
                         ? "it"
                         : activeSlide.title.toLowerCase().includes("sound")
                         ? "audio"
+                        : activeSlide.title.toLowerCase().includes("graphic") ||
+                          activeSlide.title.toLowerCase().includes("print")
+                        ? "design"
                         : activeSlide.title.toLowerCase().includes("live")
                         ? "video"
                         : "music"
@@ -169,7 +178,7 @@ export default function HeroCarousel({
                 <div className="flex flex-col justify-center items-start text-left p-8 md:p-12 lg:p-16 bg-[#111722] relative z-10 md:min-h-full">
                   <div className="max-w-xl">
                     <span className="text-[#39A1FF] uppercase tracking-[0.32em] text-[10px] md:text-xs font-bold mb-3 block">
-                      SPLINT MEDIA • WE CREATE. WE CONNECT. WE DELIVER.
+                      SPLINT MEDIA • We Connect. We Create. We Deliver.
                     </span>
 
                     <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold leading-[1.06] text-white mb-4 uppercase tracking-tighter">

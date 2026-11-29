@@ -9,15 +9,12 @@ import AboutView from "./components/AboutView";
 import CoursesView from "./components/CoursesView";
 import AdmissionsView from "./components/AdmissionsView";
 import GalleryView from "./components/GalleryView";
-import NewsView from "./components/NewsView";
 import ContactView from "./components/ContactView";
 import AdminView from "./components/AdminView";
-import FAQView from "./components/FAQView";
-import SitemapView from "./components/SitemapView";
 
 const DEFAULT_HEADER_CONFIG: HeaderConfig = {
   tel: "+254 000 000 000",
-  admissionsOpen: "WE CREATE. WE CONNECT. WE DELIVER.",
+  admissionsOpen: "We Connect. We Create. We Deliver.",
   email: "info@splintmedia.example",
   address: "Studio & Office Address (Update in Admin CMS)",
   whatsapp: "https://wa.me/254000000000",
@@ -68,14 +65,8 @@ export default function App() {
       case "portfolio":
       case "gallery":
         return <GalleryView setCurrentPage={setCurrentPage} />;
-      case "news":
-        return <NewsView setCurrentPage={setCurrentPage} />;
       case "contact":
         return <ContactView setCurrentPage={setCurrentPage} headerConfig={headerConfig} />;
-      case "faq":
-        return <FAQView setCurrentPage={setCurrentPage} />;
-      case "sitemap":
-        return <SitemapView setCurrentPage={setCurrentPage} setSelectedCourseId={setSelectedCourseId} />;
       case "admin":
         return <AdminView setCurrentPage={setCurrentPage} />;
       default:

@@ -3,7 +3,6 @@ import {
   Page,
   CarouselSlide,
   HeaderConfig,
-  NewsPost,
   GalleryItem,
   ProductItem,
   ProductCategory,
@@ -13,7 +12,6 @@ import {
   Layout,
   Phone,
   Image as ImageIcon,
-  FileText,
   CheckCircle,
   Trash2,
   Edit3,
@@ -44,6 +42,7 @@ const SPLINT_IMAGE_SUGGESTIONS = [
   { name: "Live Event & Concert Stage", url: "/src/assets/images/splint_live_stage_1795982222716.jpg" },
   { name: "Video & Livestream Switcher", url: "/src/assets/images/splint_video_production_1795982223519.jpg" },
   { name: "Studio Mic & Interface", url: "/src/assets/images/splint_mic_interface_1795982224324.jpg" },
+  { name: "Design, Web & Print Studio", url: "/src/assets/images/splint_design_printing_1795987282930.jpg" },
 ];
 
 const PRODUCT_CATEGORIES: ProductCategory[] = [
@@ -67,6 +66,7 @@ const PORTFOLIO_CATEGORIES = [
   { value: "live-recording", label: "Live Recording Events" },
   { value: "video-production", label: "Video & Livestreaming" },
   { value: "event-management", label: "Event Management" },
+  { value: "design-printing", label: "Graphic & Web Design, Print & Publishing" },
 ];
 
 export default function AdminView({ setCurrentPage }: AdminViewProps) {
@@ -109,12 +109,11 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
     logoSubtitle: "",
   });
   const [products, setProducts] = useState<ProductItem[]>([]);
-  const [news, setNews] = useState<NewsPost[]>([]);
   const [gallery, setGallery] = useState<GalleryItem[]>([]);
 
   // UI Active states
   const [activeTab, setActiveTab] = useState<
-    "slides" | "products" | "info" | "gallery" | "news" | "security"
+    "slides" | "products" | "info" | "gallery" | "security"
   >("slides");
   const [statusMessage, setStatusMessage] = useState<{
     type: "success" | "error";
@@ -122,7 +121,7 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
   } | null>(null);
   const [isSaving, setIsSaving] = useState(false);
   const [pendingDelete, setPendingDelete] = useState<{
-    type: "slide" | "product" | "gallery" | "news";
+    type: "slide" | "product" | "gallery";
     id: string;
   } | null>(null);
 
@@ -147,17 +146,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
   });
   const [productHighlightsText, setProductHighlightsText] = useState("");
 
-  const [editingNewsId, setEditingNewsId] = useState<string | null>(null);
-  const [newsForm, setNewsForm] = useState<Partial<NewsPost>>({
-    title: "",
-    category: "News",
-    summary: "",
-    content: "",
-    imageUrl: "",
-    tags: [],
-  });
-  const [newsTagsString, setNewsTagsString] = useState("");
-
   const [editingGalleryId, setEditingGalleryId] = useState<string | null>(null);
   const [galleryForm, setGalleryForm] = useState<Partial<GalleryItem>>({
     title: "",
@@ -168,12 +156,12 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
   });
 
   const [isUploadingImage, setIsUploadingImage] = useState<
-    "slide" | "product" | "gallery" | "news" | null
+    "slide" | "product" | "gallery" | null
   >(null);
 
   const handleImageLocalUpload = async (
     e: React.ChangeEvent<HTMLInputElement>,
-    type: "slide" | "product" | "gallery" | "news"
+    type: "slide" | "product" | "gallery"
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -202,8 +190,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
           setProductForm((prev) => ({ ...prev, imageUrl: data.url }));
         } else if (type === "gallery") {
           setGalleryForm((prev) => ({ ...prev, imageUrl: data.url }));
-        } else if (type === "news") {
-          setNewsForm((prev) => ({ ...prev, imageUrl: data.url }));
         }
         triggerStatus("success", `Image "${file.name}" uploaded and linked successfully.`);
       } catch (err: any) {
@@ -329,11 +315,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
       .then((res) => res.json())
       .then((data) => setHeaderConfig(data))
       .catch((err) => console.error("Error loading header config in admin panel:", err));
-
-    fetch("/api/news")
-      .then((res) => res.json())
-      .then((data) => setNews(data))
-      .catch((err) => console.error("Error loading news in admin panel:", err));
 
     fetch("/api/gallery")
       .then((res) => res.json())
@@ -536,8 +517,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
       handleSaveProductsBackend(products.filter((p) => p.id !== id));
     } else if (type === "gallery") {
       handleSaveGalleryBackend(gallery.filter((item) => item.id !== id));
-    } else if (type === "news") {
-      handleSaveNewsBackend(news.filter((post) => post.id !== id));
     }
   };
 
@@ -738,102 +717,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
     window.scrollTo({ top: 300, behavior: "smooth" });
   };
 
-  // --- NEWS CRUD HANDLERS ---
-  const handleSaveNewsBackend = async (updatedNews: NewsPost[]) => {
-    setIsSaving(true);
-    try {
-      const res = await fetch("/api/news", {
-        method: "POST",
-        headers: getAuthHeaders(),
-        body: JSON.stringify({ news: updatedNews }),
-      });
-      if (!res.ok) {
-        if (res.status === 401) {
-          handleLogout();
-          throw new Error("Session expired. Please log in again.");
-        }
-        throw new Error("Failed to save news to server storage file");
-      }
-      const data = await res.json();
-      setNews(data.news);
-      triggerStatus("success", "News & Showcases database synchronized successfully.");
-      refreshSecurityLogs();
-    } catch (err: any) {
-      triggerStatus("error", err.message || "Failed to update news posts.");
-    } finally {
-      setIsSaving(false);
-    }
-  };
-
-  const handleNewsFormSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newsForm.title || !newsForm.summary || !newsForm.content || !newsForm.imageUrl) {
-      triggerStatus(
-        "error",
-        "Please fill in the Article Title, Cover Image, Summary, and Full Article Content."
-      );
-      return;
-    }
-
-    const tagsArray = newsTagsString
-      .split(",")
-      .map((t) => t.trim())
-      .filter((t) => t.length > 0);
-
-    let updatedList = [...news];
-    if (editingNewsId) {
-      updatedList = updatedList.map((post) =>
-        post.id === editingNewsId
-          ? ({
-              ...post,
-              ...newsForm,
-              tags: tagsArray,
-              id: editingNewsId,
-              date: newsForm.date || post.date,
-            } as NewsPost)
-          : post
-      );
-      setEditingNewsId(null);
-    } else {
-      const dateOptions: Intl.DateTimeFormatOptions = {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      };
-      const todayString = new Date().toLocaleDateString("en-US", dateOptions);
-
-      const newPost: NewsPost = {
-        id: `news-${Date.now()}`,
-        title: newsForm.title,
-        date: todayString,
-        category: (newsForm.category || "News") as any,
-        summary: newsForm.summary,
-        content: newsForm.content,
-        imageUrl: newsForm.imageUrl,
-        tags: tagsArray,
-      };
-      updatedList.unshift(newPost);
-    }
-
-    setNewsForm({
-      title: "",
-      category: "News",
-      summary: "",
-      content: "",
-      imageUrl: "",
-      tags: [],
-    });
-    setNewsTagsString("");
-    handleSaveNewsBackend(updatedList);
-  };
-
-  const handleEditNewsInit = (post: NewsPost) => {
-    setEditingNewsId(post.id);
-    setNewsForm(post);
-    setNewsTagsString(post.tags ? post.tags.join(", ") : "");
-    window.scrollTo({ top: 300, behavior: "smooth" });
-  };
-
   // Render Login Panel
   if (!isAuthenticated) {
     return (
@@ -983,7 +866,7 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
               SPLINT MEDIA CONTENT MANAGER (CMS)
             </h1>
             <p className="text-xs text-[#E8EDF4]/65 font-light mt-1 max-w-2xl">
-              Manage hero slides, equipment & product catalogue items, company contact settings, portfolio showcases, and news posts.
+              Manage hero slides, equipment &amp; product catalogue items, company contact settings, and portfolio showcases.
             </p>
           </div>
 
@@ -1161,7 +1044,6 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
                 { id: "products", label: "Products & Equipment", icon: Package },
                 { id: "info", label: "Contact & Brand Info", icon: Phone },
                 { id: "gallery", label: "Portfolio Projects", icon: ImageIcon },
-                { id: "news", label: "News & Showcases", icon: FileText },
                 { id: "security", label: "Security & Portal Logs", icon: ShieldAlert },
               ].map((tab) => {
                 const Icon = tab.icon;
@@ -1303,9 +1185,7 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
                           <option value="products">Products, Equipment Sales & Hire</option>
                           <option value="portfolio">Our Portfolio</option>
                           <option value="about">About SPLINT MEDIA</option>
-                          <option value="news">News & Showcases</option>
                           <option value="contact">Contact / Get a Quote</option>
-                          <option value="faq">FAQ</option>
                         </select>
                       </div>
                     </div>
@@ -1706,7 +1586,7 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
                           onChange={(e) =>
                             setHeaderConfig({ ...headerConfig, admissionsOpen: e.target.value })
                           }
-                          placeholder="e.g. WE CREATE. WE CONNECT. WE DELIVER."
+                          placeholder="e.g. We Connect. We Create. We Deliver."
                           className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white font-semibold"
                         />
                       </div>
@@ -2081,236 +1961,7 @@ export default function AdminView({ setCurrentPage }: AdminViewProps) {
                 </div>
               )}
 
-              {/* TAB 5: NEWS & SHOWCASES */}
-              {activeTab === "news" && (
-                <div className="space-y-8">
-                  <div>
-                    <h2 className="text-[#39A1FF] font-bold text-lg uppercase tracking-wide flex items-center gap-2">
-                      <span>News & Showcase Publisher</span>
-                      <span className="text-[10px] text-white/40 normal-case font-light">
-                        ({news.length} posts published)
-                      </span>
-                    </h2>
-                    <p className="text-[11px] text-[#E8EDF4]/60 font-light mt-1">
-                      Publish studio updates, new equipment arrivals, sound system installations, and live production spotlights.
-                    </p>
-                  </div>
-
-                  <form
-                    onSubmit={handleNewsFormSubmit}
-                    className="bg-[#111722] border border-white/10 p-6 rounded-lg space-y-4"
-                  >
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-white border-b border-white/10 pb-2">
-                      {editingNewsId ? "Edit Existing Post" : "Draft & Publish Update"}
-                    </h3>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                          Headline / Title
-                        </label>
-                        <input
-                          type="text"
-                          value={newsForm.title || ""}
-                          onChange={(e) => setNewsForm({ ...newsForm, title: e.target.value })}
-                          placeholder="e.g. Digital Console & PA Lineup Expanded for Live Hire"
-                          className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                          Category
-                        </label>
-                        <select
-                          value={newsForm.category || "News"}
-                          onChange={(e) =>
-                            setNewsForm({ ...newsForm, category: e.target.value as any })
-                          }
-                          className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white font-semibold"
-                        >
-                          <option value="News">News</option>
-                          <option value="Event">Event</option>
-                          <option value="Announcement">Announcement</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                        Brief Summary (Shown on cards list)
-                      </label>
-                      <input
-                        type="text"
-                        value={newsForm.summary || ""}
-                        onChange={(e) => setNewsForm({ ...newsForm, summary: e.target.value })}
-                        placeholder="Short overview for the news feed card..."
-                        className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white font-light"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                          Cover Image URL
-                        </label>
-                        <div className="space-y-2">
-                          <input
-                            type="text"
-                            value={newsForm.imageUrl || ""}
-                            onChange={(e) =>
-                              setNewsForm({ ...newsForm, imageUrl: e.target.value })
-                            }
-                            placeholder="/src/assets/images/splint_video_production_1795982223519.jpg"
-                            className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white font-mono"
-                          />
-                          <div className="relative border border-dashed border-white/20 hover:border-[#168BFF] rounded p-2 text-center transition-colors cursor-pointer flex items-center justify-center gap-2">
-                            <input
-                              type="file"
-                              accept="image/*"
-                              onChange={(e) => handleImageLocalUpload(e, "news")}
-                              className="absolute inset-0 opacity-0 cursor-pointer w-full h-full"
-                            />
-                            <span className="text-[10px] text-white/70">
-                              {isUploadingImage === "news"
-                                ? "Uploading..."
-                                : "Choose Local File to Upload"}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div>
-                        <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                          Tags (Comma-separated)
-                        </label>
-                        <input
-                          type="text"
-                          value={newsTagsString}
-                          onChange={(e) => setNewsTagsString(e.target.value)}
-                          placeholder="e.g. Pro Audio, Live Sound, Studio"
-                          className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="border border-white/10 rounded p-3 bg-black/20">
-                      <span className="text-[9px] font-bold text-[#39A1FF] uppercase tracking-widest mb-2 flex items-center gap-1">
-                        <HelpCircle size={10} />
-                        <span>Quick Media Assets:</span>
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {SPLINT_IMAGE_SUGGESTIONS.map((img, i) => (
-                          <button
-                            type="button"
-                            key={i}
-                            onClick={() => setNewsForm({ ...newsForm, imageUrl: img.url })}
-                            className="bg-[#080B10] hover:bg-[#168BFF] hover:text-white text-[9px] text-white border border-white/15 px-2 py-1 select-none font-semibold transition-colors cursor-pointer"
-                          >
-                            {img.name}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[10px] font-bold text-[#39A1FF] uppercase tracking-widest mb-1">
-                        Full Article Content
-                      </label>
-                      <textarea
-                        value={newsForm.content || ""}
-                        onChange={(e) => setNewsForm({ ...newsForm, content: e.target.value })}
-                        placeholder="Enter full update details..."
-                        rows={6}
-                        className="w-full bg-[#080B10] border border-white/15 text-xs px-3 py-2 rounded focus:border-[#168BFF] focus:outline-none text-white font-light font-mono leading-relaxed"
-                      />
-                    </div>
-
-                    <div className="flex items-center gap-2 pt-2 border-t border-white/10 justify-end">
-                      {editingNewsId && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setEditingNewsId(null);
-                            setNewsForm({
-                              title: "",
-                              category: "News",
-                              summary: "",
-                              content: "",
-                              imageUrl: "",
-                              tags: [],
-                            });
-                            setNewsTagsString("");
-                          }}
-                          className="px-4 py-2 bg-transparent text-white hover:bg-white/5 border border-white/15 text-xs font-semibold uppercase tracking-wider cursor-pointer"
-                        >
-                          Cancel
-                        </button>
-                      )}
-                      <button
-                        type="submit"
-                        className="px-6 py-2 bg-[#168BFF] hover:bg-[#39A1FF] text-white font-bold text-xs uppercase tracking-widest transition-colors flex items-center gap-1.5 cursor-pointer rounded"
-                      >
-                        <Save size={12} />
-                        <span>{editingNewsId ? "Update Article" : "Publish Article"}</span>
-                      </button>
-                    </div>
-                  </form>
-
-                  <div className="space-y-4">
-                    <h3 className="text-xs font-bold uppercase tracking-widest text-[#39A1FF]">
-                      Published Updates Feed
-                    </h3>
-                    <div className="space-y-3">
-                      {news.map((post) => (
-                        <div
-                          key={post.id}
-                          className="bg-[#111722] border border-white/10 rounded p-4 flex flex-col md:flex-row justify-between gap-4 items-start md:items-center"
-                        >
-                          <div className="flex items-center gap-4 text-left">
-                            <img
-                              src={post.imageUrl}
-                              alt={post.title}
-                              className="w-16 h-16 object-cover rounded border border-white/10 flex-shrink-0"
-                              referrerPolicy="no-referrer"
-                            />
-                            <div>
-                              <span className="text-[8px] bg-[#168BFF]/15 text-[#39A1FF] font-bold px-2 py-0.5 rounded border border-[#168BFF]/30 uppercase tracking-wider">
-                                {post.category}
-                              </span>
-                              <h4 className="font-sans font-bold text-xs text-white uppercase mt-1 leading-tight">
-                                {post.title}
-                              </h4>
-                              <p className="text-[10px] text-white/50 mt-0.5">
-                                Published: {post.date}
-                              </p>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-1.5 w-full md:w-auto justify-end border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
-                            <button
-                              type="button"
-                              onClick={() => handleEditNewsInit(post)}
-                              className="p-2 px-3 border border-white/10 text-emerald-400 hover:bg-emerald-500/10 hover:border-emerald-500 rounded text-[10px] uppercase font-bold cursor-pointer flex items-center gap-1"
-                            >
-                              <Edit3 size={11} />
-                              <span>Edit</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setPendingDelete({ type: "news", id: post.id })}
-                              className="p-2 px-3 border border-white/10 text-red-400 hover:bg-red-500/10 hover:border-red-500 rounded text-[10px] uppercase font-bold cursor-pointer flex items-center gap-1"
-                            >
-                              <Trash2 size={11} />
-                              <span>Delete</span>
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 6: SECURITY & PORTAL LOGS */}
+              {/* TAB 5: SECURITY & PORTAL LOGS */}
               {activeTab === "security" && (
                 <div className="space-y-8">
                   <div>

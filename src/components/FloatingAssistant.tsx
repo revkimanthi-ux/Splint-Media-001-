@@ -84,10 +84,10 @@ export default function FloatingAssistant() {
   };
 
   const quickPrompts = [
-    "Music production services",
+    "Music, live recording & media",
     "Equipment hire & sales",
     "Computer & IT solutions",
-    "How do I get a quote?"
+    "Graphic, web & printing services"
   ];
 
   return (
@@ -219,7 +219,7 @@ export default function FloatingAssistant() {
               type="text"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Ask about services, gear hire, IT..."
+              placeholder="Ask about audio, IT, events, design..."
               className="flex-1 bg-[#111722] border border-white/15 text-white placeholder-white/40 text-xs px-3 py-2.5 rounded-md focus:outline-none focus:border-[#168BFF]"
             />
             <button

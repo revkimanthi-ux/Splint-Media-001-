@@ -75,8 +75,6 @@ export default function Navigation({
     { label: "Services", page: "services", path: "/services" },
     { label: "Products & Hire", page: "products", path: "/products" },
     { label: "Portfolio", page: "portfolio", path: "/portfolio" },
-    { label: "News", page: "news", path: "/news" },
-    { label: "FAQ", page: "faq", path: "/faq" },
     { label: "Contact", page: "contact", path: "/contact" },
   ];
 

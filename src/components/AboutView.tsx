@@ -59,8 +59,8 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
 
   const capabilityTeams = [
     {
-      name: "Music Production",
-      role: "Recording, Mixing & Mastering",
+      name: "Music & Live Media",
+      role: "Studio, Multitrack & Video",
       imageUrl: "/src/assets/images/splint_studio_console_1795982222700.jpg",
     },
     {
@@ -74,14 +74,14 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
       imageUrl: "/src/assets/images/splint_pro_audio_gear_1795982223983.jpg",
     },
     {
-      name: "Live Media Capture",
-      role: "Multitrack, Video & Streaming",
-      imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
-    },
-    {
       name: "Event Production",
       role: "Stage & Technical Management",
       imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
+    },
+    {
+      name: "Design, Print & Web",
+      role: "Branding, Web & Publishing",
+      imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
     },
   ];
 
@@ -113,7 +113,7 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
         />
         <div className="relative max-w-4xl mx-auto flex flex-col items-center gap-3 z-10">
           <span className="text-[#168BFF] font-bold uppercase tracking-[0.35em] text-xs">
-            WE CREATE. WE CONNECT. WE DELIVER.
+            We Connect. We Create. We Deliver.
           </span>
           <h1
             id="about-hero-heading"
@@ -231,10 +231,11 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
             </p>
 
             <p className="text-xs sm:text-sm text-[#111722]/80 leading-relaxed font-medium">
-              By uniting music recording and production, computer solutions and
-              IT services, professional audio sales and sound system hire, live
-              recording, and full event production under one multidisciplinary
-              team, SPLINT MEDIA delivers seamless results from concept to stage.
+              By uniting music, live recording and media production, computer
+              solutions and IT services, professional audio sales and sound
+              system hire, event production, and graphic &amp; web design,
+              printing and publishing under one multidisciplinary team, SPLINT
+              MEDIA delivers seamless results from concept to stage and print.
             </p>
 
             <div className="flex flex-wrap gap-3 pt-2">
@@ -271,7 +272,7 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
               </div>
               <div className="absolute bottom-5 left-5 right-5 bg-[#080B10]/95 border border-[#168BFF]/50 p-4 text-center shadow-lg">
                 <span className="font-sans font-extrabold text-base text-[#39A1FF] block uppercase tracking-wide">
-                  WE CREATE. WE CONNECT. WE DELIVER.
+                  We Connect. We Create. We Deliver.
                 </span>
                 <span className="text-[9px] text-white/60 uppercase tracking-widest block mt-1">
                   Integrated Media, IT & Entertainment Solutions
@@ -395,14 +396,14 @@ export default function AboutView({ setCurrentPage }: AboutViewProps) {
                 icon: <Speaker size={18} className="text-[#39A1FF]" />,
               },
               {
-                title: "Broadcast & Multitrack Precision",
-                desc: "Synchronized multitrack live audio recording, multi-camera video switching, and dependable livestream encoding.",
-                icon: <Video size={18} className="text-[#39A1FF]" />,
+                title: "Music, Live Audio & Video Studio",
+                desc: "Studio vocal recording, mixing, mastering, and jingles paired with live multitrack capture, multi-camera video switching, and livestreaming.",
+                icon: <Music size={18} className="text-[#39A1FF]" />,
               },
               {
-                title: "Artist & Brand Focused Studio",
-                desc: "Dedicated vocal recording, arrangement, mixing, mastering, and commercial jingles crafted for standout sonic quality.",
-                icon: <Music size={18} className="text-[#39A1FF]" />,
+                title: "Graphic, Web, Print & Publishing",
+                desc: "Cohesive brand identity, custom websites, commercial printing, banners, brochures, magazines, and full-service publishing.",
+                icon: <Video size={18} className="text-[#39A1FF]" />,
               },
             ].map((v, idx) => (
               <div

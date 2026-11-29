@@ -13,9 +13,9 @@ const PORT = 3000;
 
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
-app.use(express.static(path.join(process.cwd(), "public")));
-app.use("/uploads", express.static(path.join(process.cwd(), "uploads")));
-app.use("/src/assets", express.static(path.join(process.cwd(), "src/assets")));
+app.use(express.static(path.join(process.cwd(), "public"), { maxAge: "1d" }));
+app.use("/uploads", express.static(path.join(process.cwd(), "uploads"), { maxAge: "7d" }));
+app.use("/src/assets", express.static(path.join(process.cwd(), "src/assets"), { maxAge: "7d", immutable: true }));
 
 // SEO Endpoint: robots.txt
 app.get("/robots.txt", (req, res) => {
@@ -68,20 +68,20 @@ Your goal is to greet visitors professionally and guide them through SPLINT MEDI
 Brand Identity:
 - Name: SPLINT MEDIA
 - Positioning: Media, IT & Entertainment Solutions
-- Tagline: WE CREATE. WE CONNECT. WE DELIVER.
+- Tagline: We Connect. We Create. We Deliver.
 - Statement: TECHNOLOGY MEETS CREATIVITY.
 
 Five Core Business Divisions:
-1. Music Recording & Production:
-   - Professional music recording, vocal recording, music arrangement and composition, music production, mixing and mastering, audio editing and sound design, jingles and commercial audio production.
+1. Music, Live Recording & Media Production:
+   - Professional music recording, vocal recording, music arrangement and composition, music production, mixing and mastering, audio editing and sound design, jingles and commercial audio production, live multitrack audio recording, concert and church service recording, conference recording, video production, event photography, livestreaming, video switching, and audio-visual post-production.
 2. Computer Solutions & IT:
    - Desktop and laptop repairs, computer servicing and maintenance, hardware upgrades, software installation, operating system installation, computer troubleshooting, networking solutions, computer sales, computer accessories and peripherals, IT consultancy and support.
 3. Sound Systems & Professional Audio:
    - Professional sound system hire, sound equipment sales, PA system installation, digital mixing consoles, speakers and subwoofers, amplifiers, microphones and wireless systems, audio cables and accessories, sound system configuration and technical support.
-4. Live Recording & Media Production:
-   - Live multitrack audio recording, concert and church service recording, conference recording, video production, event photography, livestreaming, video switching, audio post-production and media coverage.
-5. Event Management & Production:
+4. Event Management & Production:
    - Corporate events, concerts and musical events, church events, conferences, product launches, stage management, sound and lighting coordination, technical event production, event planning and management.
+5. Graphic & Web Design, Printing & Publishing:
+   - Brand identity and logo design, marketing graphics, custom responsive web design and web portals, commercial digital and offset printing, large-format banners and signage, book, magazine, newsletter and brochure layout, editorial typesetting, pre-press and publishing production, business cards, stationery, and branded merchandise.
 
 Products & Equipment:
 - SPLINT MEDIA provides BOTH Equipment Sales and Equipment Hire.
@@ -196,7 +196,7 @@ function loadDataStore() {
     adminPasscode: "splint2026",
     headerConfig: {
       tel: "+254 000 000 000",
-      admissionsOpen: "WE CREATE. WE CONNECT. WE DELIVER.",
+      admissionsOpen: "We Connect. We Create. We Deliver.",
       email: "info@splintmedia.example",
       address: "Studio & Office Address (Update in Admin CMS)",
       whatsapp: "https://wa.me/254000000000",
@@ -210,15 +210,15 @@ function loadDataStore() {
       {
         id: "slide-1",
         title: "TECHNOLOGY MEETS CREATIVITY.",
-        subtitle: "From professional music production and sound engineering to computer solutions, equipment sales, sound system hire and event production, SPLINT MEDIA delivers the technology, creativity and expertise that bring ideas to life.",
+        subtitle: "From professional music and live media production to computer solutions, equipment sales, sound system hire, event production, and graphic & web design, printing and publishing, SPLINT MEDIA brings ideas to life.",
         imageUrl: "/src/assets/images/splint_studio_console_1795982222700.jpg",
         ctaText: "EXPLORE OUR SERVICES",
         ctaPage: "services"
       },
       {
         id: "slide-2",
-        title: "MUSIC RECORDING & PRODUCTION",
-        subtitle: "Precision vocal recording, music arrangement, mixing, mastering, sound design, and commercial jingles engineered for broadcast-ready impact.",
+        title: "MUSIC, LIVE RECORDING & MEDIA PRODUCTION",
+        subtitle: "Studio vocal and music recording, mixing and mastering paired with live multitrack concert, church and conference recording, video production, and livestreaming.",
         imageUrl: "/src/assets/images/splint_mic_interface_1795982224324.jpg",
         ctaText: "EXPLORE OUR SERVICES",
         ctaPage: "services"
@@ -241,19 +241,19 @@ function loadDataStore() {
       },
       {
         id: "slide-5",
-        title: "LIVE RECORDING & MEDIA PRODUCTION",
-        subtitle: "Live multitrack audio recording, concert and church service capture, video production, multi-camera switching, livestreaming, and event photography.",
-        imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
+        title: "EVENT MANAGEMENT & PRODUCTION",
+        subtitle: "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
+        imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
         ctaText: "OUR PORTFOLIO",
         ctaPage: "portfolio"
       },
       {
         id: "slide-6",
-        title: "EVENT MANAGEMENT & PRODUCTION",
-        subtitle: "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
-        imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
-        ctaText: "GET A QUOTE",
-        ctaPage: "contact"
+        title: "GRAPHIC & WEB DESIGN, PRINTING & PUBLISHING",
+        subtitle: "Brand identity, responsive web design, corporate publications, brochures, large-format banners, commercial printing, and full-service publishing.",
+        imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
+        ctaText: "EXPLORE OUR SERVICES",
+        ctaPage: "services"
       }
     ],
     products: DEFAULT_PRODUCTS,
@@ -273,20 +273,20 @@ function loadDataStore() {
         title: "Multi-Camera Livestreaming & Live Multitrack Capture Suite",
         date: "October 28, 2026",
         category: "News",
-        summary: "Our Live Recording & Media Production team now deploys synchronized multitrack audio and multi-camera video switching for conferences, concerts, and church services.",
-        content: "Live events deserve broadcast-grade reliability. SPLINT MEDIA's mobile live production rig integrates isolated multitrack audio capture with multi-camera video switching and dedicated broadcast mixing for corporate summits, concerts, and church services.",
+        summary: "Our Music, Live Recording & Media Production team deploys synchronized multitrack audio and multi-camera video switching for concerts, conferences, and church services.",
+        content: "Live events deserve broadcast-grade reliability. SPLINT MEDIA's integrated Music, Live Recording & Media Production unit combines studio mixing and mastering with mobile multitrack audio capture, multi-camera video switching, and dedicated broadcast mixing.",
         imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
-        tags: ["LiveRecording", "Livestreaming", "VideoProduction"]
+        tags: ["MusicAndLiveMedia", "Livestreaming", "VideoProduction"]
       },
       {
         id: "news-3",
-        title: "Studio Upgrades, Workstation Servicing & Commercial Audio Production",
+        title: "Launching Graphic & Web Design, Commercial Printing & Publishing",
         date: "October 10, 2026",
         category: "Event",
-        summary: "Combining our IT Engineering lab and Music Production studio to keep creators, studios, and businesses operating at peak performance.",
-        content: "At SPLINT MEDIA, our Computer Solutions & IT division works hand-in-hand with our Music Recording & Production team. Beyond desktop and laptop repairs, SSD/RAM upgrades, OS setup, and office networking, we supply studio-ready computers, accessories, and peripherals.",
-        imageUrl: "/src/assets/images/splint_it_workstation_1795982223206.jpg",
-        tags: ["ITSolutions", "MusicProduction", "TechnologyMeetsCreativity"]
+        summary: "SPLINT MEDIA introduces end-to-end brand identity, responsive web design, large-format printing, and book and publication production under one roof.",
+        content: "Our new Graphic & Web Design, Printing & Publishing division complements our audio, IT, and live event services so artists, ministries, and businesses can manage every creative touchpoint in one place.",
+        imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
+        tags: ["GraphicDesign", "WebDesign", "PrintingAndPublishing"]
       }
     ],
     gallery: [
@@ -348,6 +348,14 @@ function loadDataStore() {
       },
       {
         id: "g8",
+        title: "Brand Identity, Web Design & Print Publishing",
+        category: "design-printing",
+        description: "Responsive web portal design alongside commercial brochure, magazine, and large-format banner print production.",
+        clientOrVenue: "Creative & Publishing Studio",
+        imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg"
+      },
+      {
+        id: "g9",
         title: "Enterprise Workstation & Network Deployment",
         category: "installations",
         description: "Custom desktop hardware upgrades, OS provisioning, and structured studio/office network rack configuration.",
@@ -704,10 +712,10 @@ app.post("/api/chat", async (req, res) => {
 
     const ai = getGeminiClient();
     if (!ai) {
-      let reply = "Hello! Welcome to **SPLINT MEDIA** — Media, IT & Entertainment Solutions. How can we assist you today with Music Production, Computer & IT Solutions, Pro Audio Sales & Sound System Hire, Live Recording, or Event Production?";
+      let reply = "Hello! Welcome to **SPLINT MEDIA** — Media, IT & Entertainment Solutions. How can we assist you today with Music, Live Recording & Media Production, Computer & IT Solutions, Pro Audio Sales & Sound System Hire, Event Production, or Graphic & Web Design, Printing & Publishing?";
       const msgLower = message.toLowerCase();
-      if (msgLower.includes("service") || msgLower.includes("division") || msgLower.includes("music") || msgLower.includes("studio")) {
-        reply = "SPLINT MEDIA operates five core divisions:\n1. **Music Recording & Production** (vocal recording, mixing, mastering, jingles)\n2. **Computer Solutions & IT** (repairs, upgrades, OS/software, networking, sales)\n3. **Sound Systems & Professional Audio** (sound system hire, equipment sales, PA installation)\n4. **Live Recording & Media Production** (multitrack recording, video production, livestreaming)\n5. **Event Management & Production** (corporate events, concerts, church events, stage management)\n\nWhich division can we help you with?";
+      if (msgLower.includes("service") || msgLower.includes("division") || msgLower.includes("music") || msgLower.includes("studio") || msgLower.includes("design") || msgLower.includes("print") || msgLower.includes("web") || msgLower.includes("publish")) {
+        reply = "SPLINT MEDIA operates five core divisions:\n1. **Music, Live Recording & Media Production** (studio & vocal recording, mixing, mastering, jingles, live multitrack capture, video production, livestreaming)\n2. **Computer Solutions & IT** (repairs, upgrades, OS/software, networking, sales)\n3. **Sound Systems & Professional Audio** (sound system hire, equipment sales, PA installation)\n4. **Event Management & Production** (corporate events, concerts, church events, stage management)\n5. **Graphic & Web Design, Printing & Publishing** (brand identity, responsive web design, commercial printing, banners, books & publications)\n\nWhich division can we help you with?";
       } else if (msgLower.includes("hire") || msgLower.includes("rent") || msgLower.includes("product") || msgLower.includes("equipment") || msgLower.includes("buy")) {
         reply = "SPLINT MEDIA provides **BOTH Equipment Sales and Equipment Hire** across computers & laptops, recording gear, audio interfaces, digital mixing consoles, PA speakers & subwoofers, amplifiers, microphones, studio monitors, and audio accessories. Visit our **Products & Hire** page to browse the catalogue and request a custom quote!";
       } else if (msgLower.includes("quote") || msgLower.includes("price") || msgLower.includes("cost")) {

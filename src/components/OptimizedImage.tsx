@@ -1,13 +1,50 @@
 import { useState, useEffect } from "react";
-import { Loader2, Monitor, Music, Speaker, Video, Sparkles } from "lucide-react";
+import { Monitor, Music, Speaker, Video, Sparkles } from "lucide-react";
 
 interface OptimizedImageProps {
   src: string;
   alt: string;
   className?: string;
-  category?: "it" | "music" | "audio" | "video" | "events" | "general" | string;
+  category?: "it" | "music" | "audio" | "video" | "events" | "design" | "general" | string;
   width?: number;
   height?: number;
+  priority?: boolean;
+  sizes?: string;
+}
+
+const OPTIMIZED_SPLINT_ASSETS = new Set([
+  "splint_design_printing_1795987282930.jpg",
+  "splint_it_workstation_1795982223206.jpg",
+  "splint_live_stage_1795982222716.jpg",
+  "splint_mic_interface_1795982224324.jpg",
+  "splint_pro_audio_gear_1795982223983.jpg",
+  "splint_studio_console_1795982222700.jpg",
+  "splint_video_production_1795982223519.jpg",
+]);
+
+function isSlowConnection(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const conn = (
+    navigator as {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  if (!conn) return false;
+  if (conn.saveData) return true;
+  return (
+    conn.effectiveType === "slow-2g" ||
+    conn.effectiveType === "2g" ||
+    conn.effectiveType === "3g"
+  );
+}
+
+function resolveAssetPath(rawSrc: string): string {
+  if (rawSrc.startsWith("/src/assets/")) {
+    const base =
+      (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || "./";
+    return `${base.endsWith("/") ? base : base + "/"}${rawSrc.slice(1)}`;
+  }
+  return rawSrc;
 }
 
 export function OptimizedImage({
@@ -17,25 +54,25 @@ export function OptimizedImage({
   category = "general",
   width,
   height,
+  priority = false,
+  sizes = "(max-width: 640px) 480px, 960px",
 }: OptimizedImageProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">("loading");
-  const [processedSrc, setProcessedSrc] = useState(src);
+  const [processedSrc, setProcessedSrc] = useState(() => resolveAssetPath(src));
   const [retryCount, setRetryCount] = useState(0);
-  const [currentSrc, setCurrentSrc] = useState(src);
+  const [currentSrc, setCurrentSrc] = useState(() => resolveAssetPath(src));
+  const [slowNet] = useState(() => isSlowConnection());
 
   useEffect(() => {
-    let finalSrc = src;
-    if (finalSrc.startsWith("/src/assets/")) {
-      const base = (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL || "./";
-      finalSrc = `${base.endsWith("/") ? base : base + "/"}${finalSrc.slice(1)}`;
-    }
+    let finalSrc = resolveAssetPath(src);
+
     if (finalSrc.includes("images.unsplash.com")) {
       try {
         const url = new URL(finalSrc);
-        url.searchParams.set("q", "50");
+        url.searchParams.set("q", slowNet ? "35" : "55");
         url.searchParams.set("auto", "format");
         if (!url.searchParams.has("w")) {
-          url.searchParams.set("w", "600");
+          url.searchParams.set("w", slowNet ? "480" : "800");
         }
         finalSrc = url.toString();
       } catch {
@@ -47,13 +84,24 @@ export function OptimizedImage({
     setCurrentSrc(finalSrc);
     setRetryCount(0);
     setStatus("loading");
-  }, [src]);
+  }, [src, slowNet]);
+
+  const assetFileName = processedSrc.split("?")[0].split("/").pop() || "";
+  const hasWebpVariants = OPTIMIZED_SPLINT_ASSETS.has(assetFileName);
+  const webpBase = hasWebpVariants
+    ? processedSrc.replace(/\.jpg(\?.*)?$/i, "")
+    : "";
+  const webpSrcSet = hasWebpVariants
+    ? slowNet
+      ? `${webpBase}-sm.webp 480w`
+      : `${webpBase}-sm.webp 480w, ${webpBase}.webp 960w`
+    : undefined;
 
   const handleError = () => {
-    if (retryCount < 3) {
+    if (retryCount < 2) {
       const nextRetry = retryCount + 1;
       setRetryCount(nextRetry);
-      const delay = 800 * nextRetry;
+      const delay = 1000 * nextRetry;
 
       setTimeout(() => {
         const separator = processedSrc.includes("?") ? "&" : "?";
@@ -79,7 +127,14 @@ export function OptimizedImage({
       label = "SOUND SYSTEMS & PRO AUDIO";
     } else if (category.includes("video") || category.includes("live")) {
       icon = <Video size={22} className="text-[#39A1FF]" />;
-      label = "LIVE RECORDING & MEDIA";
+      label = "MUSIC, LIVE RECORDING & MEDIA";
+    } else if (
+      category.includes("design") ||
+      category.includes("print") ||
+      category.includes("web")
+    ) {
+      icon = <Sparkles size={22} className="text-[#FF8CA0]" />;
+      label = "DESIGN, PRINTING & PUBLISHING";
     }
 
     return (
@@ -99,16 +154,14 @@ export function OptimizedImage({
 
   return (
     <div
-      className={`relative overflow-hidden w-full h-full bg-[#111722] flex items-center justify-center ${className}`}
+      className={`relative overflow-hidden w-full h-full bg-[#0D131D] flex items-center justify-center ${className}`}
       style={{ width, height }}
     >
-      {status === "loading" && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-gradient-to-r from-[#080B10] via-[#111722] to-[#080B10] animate-pulse text-white/40">
-          <Loader2 size={24} className="animate-spin text-[#39A1FF] mb-2" />
-          <span className="text-[10px] uppercase tracking-widest font-bold text-[#39A1FF]/80">
-            {retryCount > 0 ? `Retrying (${retryCount}/3)...` : "Loading Visual..."}
-          </span>
-        </div>
+      {status === "loading" && !priority && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-10 bg-gradient-to-br from-[#080B10] via-[#111722] to-[#172133] pointer-events-none"
+        />
       )}
 
       {status === "error" && (
@@ -117,20 +170,28 @@ export function OptimizedImage({
         </div>
       )}
 
-      <img
-        src={currentSrc}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        className={`w-full h-full object-cover select-none transition-all duration-700 ease-out ${
-          status === "loaded"
-            ? "opacity-100 scale-100 filter-none"
-            : "opacity-0 scale-105 filter blur-sm"
-        }`}
-        onLoad={() => setStatus("loaded")}
-        onError={handleError}
-      />
+      <picture className="w-full h-full block">
+        {webpSrcSet && (
+          <source
+            type="image/webp"
+            srcSet={webpSrcSet}
+            sizes={slowNet ? "480px" : sizes}
+          />
+        )}
+        <img
+          src={currentSrc}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          decoding={priority ? "sync" : "async"}
+          fetchPriority={priority ? "high" : "low"}
+          referrerPolicy="no-referrer"
+          className={`w-full h-full object-cover select-none transition-opacity duration-300 ease-out ${
+            priority || status === "loaded" ? "opacity-100" : "opacity-0"
+          }`}
+          onLoad={() => setStatus("loaded")}
+          onError={handleError}
+        />
+      </picture>
     </div>
   );
 }

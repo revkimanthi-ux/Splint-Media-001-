@@ -4,10 +4,7 @@ export type Page =
   | 'services'
   | 'products'
   | 'portfolio'
-  | 'news'
   | 'contact'
-  | 'faq'
-  | 'sitemap'
   | 'admin'
   // Legacy aliases preserved for backward compatibility with saved CMS slides
   | 'courses'
@@ -83,17 +80,6 @@ export interface EquipmentHirePackage {
   imageUrl: string;
 }
 
-export interface NewsPost {
-  id: string;
-  title: string;
-  date: string;
-  category: 'News' | 'Event' | 'Announcement';
-  summary: string;
-  content: string;
-  imageUrl: string;
-  tags?: string[];
-}
-
 export type PortfolioCategory =
   | 'music-production'
   | 'recording'
@@ -101,7 +87,8 @@ export type PortfolioCategory =
   | 'installations'
   | 'live-recording'
   | 'video-production'
-  | 'event-management';
+  | 'event-management'
+  | 'design-printing';
 
 export interface GalleryItem {
   id: string;

@@ -2,7 +2,6 @@ import {
   ServiceDivision,
   ProductItem,
   EquipmentHirePackage,
-  NewsPost,
   GalleryItem,
   Testimonial,
   CarouselSlide,
@@ -22,9 +21,9 @@ export const DEFAULT_SLIDES: CarouselSlide[] = [
   },
   {
     id: "slide-2",
-    title: "MUSIC RECORDING & PRODUCTION",
+    title: "MUSIC, LIVE RECORDING & MEDIA PRODUCTION",
     subtitle:
-      "Precision vocal recording, music arrangement, mixing, mastering, sound design, and commercial jingles engineered for broadcast-ready impact.",
+      "Studio vocal and music recording, mixing and mastering paired with live multitrack concert, church and conference recording, video production, and livestreaming.",
     imageUrl: "/src/assets/images/splint_mic_interface_1795982224324.jpg",
     ctaText: "EXPLORE OUR SERVICES",
     ctaPage: "services",
@@ -49,21 +48,21 @@ export const DEFAULT_SLIDES: CarouselSlide[] = [
   },
   {
     id: "slide-5",
-    title: "LIVE RECORDING & MEDIA PRODUCTION",
+    title: "EVENT MANAGEMENT & PRODUCTION",
     subtitle:
-      "Live multitrack audio recording, concert and church service capture, video production, multi-camera switching, livestreaming, and event photography.",
-    imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
+      "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
+    imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
     ctaText: "OUR PORTFOLIO",
     ctaPage: "portfolio",
   },
   {
     id: "slide-6",
-    title: "EVENT MANAGEMENT & PRODUCTION",
+    title: "GRAPHIC & WEB DESIGN, PRINTING & PUBLISHING",
     subtitle:
-      "End-to-end technical event production, stage management, sound and lighting coordination for corporate events, concerts, conferences, and launches.",
-    imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
-    ctaText: "GET A QUOTE",
-    ctaPage: "contact",
+      "Brand identity, responsive web design, corporate publications, brochures, large-format banners, commercial printing, and full-service publishing.",
+    imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
+    ctaText: "EXPLORE OUR SERVICES",
+    ctaPage: "services",
   },
 ];
 
@@ -71,28 +70,29 @@ export const DIVISIONS_DATA: ServiceDivision[] = [
   {
     id: "music-production",
     code: "DIVISION A",
-    name: "Music Recording & Production",
-    category: "Division A • Studio & Audio",
-    tagline: "Studio-Grade Recording, Mixing, Mastering & Sound Design",
+    name: "Music, Live Recording & Media Production",
+    category: "Division A • Studio, Live Audio & Visuals",
+    tagline: "Studio Music Production, Live Multitrack Capture, Video & Livestreaming",
     summary:
-      "Professional music and vocal recording, arrangement, mixing, mastering, sound design, and commercial audio production.",
+      "Studio music and vocal recording, mixing and mastering, live multitrack concert and church recording, video production, and livestreaming.",
     overview:
-      "SPLINT MEDIA operates a dedicated studio production environment engineered for clarity, depth, and artistic precision. Whether capturing solo vocalists, full instrumental arrangements, or commercial brand jingles, our engineers combine acoustic excellence with modern digital workflows to deliver release-ready masters.",
+      "SPLINT MEDIA unites our studio recording control room and mobile live media unit into one comprehensive audio-visual powerhouse. From intimate vocal sessions, arrangement, mixing, mastering, and commercial jingles to multi-camera video switching, live multitrack recording, event photography, and HD livestreaming, we capture and master every sound and frame.",
     services: [
-      "Professional music recording",
-      "Vocal recording",
-      "Music arrangement and composition",
-      "Music production",
-      "Mixing and mastering",
-      "Audio editing and sound design",
+      "Professional music & vocal recording",
+      "Music arrangement, composition & production",
+      "Mixing, mastering, audio editing & sound design",
       "Jingles and commercial audio production",
+      "Live multitrack audio recording",
+      "Concert, church service & conference recording",
+      "Video production, video switching & livestreaming",
+      "Event photography & audio-visual post-production",
     ],
     deliverables: [
-      "Studio Recording & Tracking Sessions",
-      "Broadcast-Ready Stereo & Stem Masters",
-      "Commercial Radio & Brand Audio Jingles",
-      "Podcast, Voiceover & Sound Design Packages",
-      "Custom Beat & Instrumental Arrangement",
+      "Studio Tracking, Mixing & Broadcast-Ready Masters",
+      "Isolated Multitrack Live Audio Capture & Post-Mixing",
+      "Multi-Camera Live Video Switching & HD Livestreams",
+      "Commercial Jingles, Voiceovers & Sound Design",
+      "Event Photography & Full Media Coverage Archives",
     ],
     imageUrl: "/src/assets/images/splint_studio_console_1795982222700.jpg",
   },
@@ -158,39 +158,10 @@ export const DIVISIONS_DATA: ServiceDivision[] = [
     imageUrl: "/src/assets/images/splint_pro_audio_gear_1795982223983.jpg",
   },
   {
-    id: "live-recording",
-    code: "DIVISION D",
-    name: "Live Recording & Media Production",
-    category: "Division D • Broadcast & Visuals",
-    tagline: "Multitrack Live Capture, Video Production & Livestreaming",
-    summary:
-      "Live multitrack audio recording, concert, church and conference coverage, video production, livestreaming, video switching, and post-production.",
-    overview:
-      "Capturing live energy requires rock-solid redundancy and synchronized audio-visual precision. SPLINT MEDIA deploys mobile multitrack audio rigs alongside multi-camera video switching and broadcast encoders to deliver crisp livestreams, concert films, conference archives, and polished post-production edits.",
-    services: [
-      "Live multitrack audio recording",
-      "Concert and church service recording",
-      "Conference recording",
-      "Video production",
-      "Event photography",
-      "Livestreaming",
-      "Video switching",
-      "Audio post-production and media coverage",
-    ],
-    deliverables: [
-      "Isolated Multitrack Live Audio Capture & Mixing",
-      "Multi-Camera Live Video Switching & Broadcast",
-      "High-Definition Livestreaming Production",
-      "Event Photography & Highlight Media Coverage",
-      "Full Audio & Video Post-Production Editing",
-    ],
-    imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
-  },
-  {
     id: "event-management",
-    code: "DIVISION E",
+    code: "DIVISION D",
     name: "Event Management & Production",
-    category: "Division E • Live Stage & Events",
+    category: "Division D • Live Stage & Events",
     tagline: "Complete Technical Production, Stage Management & Event Delivery",
     summary:
       "Corporate events, concerts, church events, conferences, product launches, stage management, and sound and lighting coordination.",
@@ -215,6 +186,35 @@ export const DIVISIONS_DATA: ServiceDivision[] = [
       "Turnkey Corporate, Concert & Launch Execution",
     ],
     imageUrl: "/src/assets/images/splint_live_stage_1795982222716.jpg",
+  },
+  {
+    id: "design-printing",
+    code: "DIVISION E",
+    name: "Graphic & Web Design, Printing & Publishing",
+    category: "Division E • Branding, Web & Print",
+    tagline: "Creative Visual Identity, Web Platforms, Commercial Printing & Publishing",
+    summary:
+      "Brand identity and graphic design, modern web design and development, large-format and commercial printing, and book and magazine publishing.",
+    overview:
+      "SPLINT MEDIA extends creative craftsmanship into print and digital publishing. From logos, event branding, and responsive websites to corporate brochures, magazines, books, large-format banners, and high-resolution print finishing, we equip artists, churches, and businesses with cohesive visual communication.",
+    services: [
+      "Brand identity, logo design & visual guidelines",
+      "Graphic design for events, campaigns & social media",
+      "Custom web design, responsive websites & digital portals",
+      "Commercial digital & offset printing",
+      "Large-format banners, roll-up stands, posters & signage",
+      "Book, magazine, newsletter & brochure layout",
+      "Editorial typesetting, pre-press & publishing production",
+      "Business cards, stationery, packaging & branded merchandise",
+    ],
+    deliverables: [
+      "Complete Brand Identity Kits & Marketing Collateral",
+      "Responsive Mobile-Friendly Websites & Web Experiences",
+      "High-Resolution Banners, Posters & Event Signage",
+      "Professionally Typeset Books, Magazines & Brochures",
+      "Print-Ready Artwork, Pre-Press Proofing & Finishing",
+    ],
+    imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
   },
 ];
 
@@ -417,9 +417,9 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     id: "t1",
     name: "Daniel K.",
     role: "Recording Artist & Producer",
-    division: "Music Recording & Production",
+    division: "Music, Live Recording & Media",
     comment:
-      "SPLINT MEDIA brought our entire EP to life—from vocal tracking and arrangement to the final master. The acoustic clarity in their studio and the precision of their engineers are unmatched.",
+      "SPLINT MEDIA brought our entire EP and live album shoot to life—from vocal tracking and arrangement to live multitrack capture and the final master. Their precision is unmatched.",
     initials: "DK",
   },
   {
@@ -508,50 +508,20 @@ export const GALLERY_DATA: GalleryItem[] = [
   },
   {
     id: "g8",
+    title: "Brand Identity, Web Design & Print Publishing",
+    category: "design-printing",
+    description:
+      "Responsive web portal design alongside commercial brochure, magazine, and large-format banner print production.",
+    clientOrVenue: "Creative & Publishing Studio",
+    imageUrl: "/src/assets/images/splint_design_printing_1795987282930.jpg",
+  },
+  {
+    id: "g9",
     title: "Enterprise Workstation & Network Deployment",
     category: "installations",
     description:
       "Custom desktop hardware upgrades, OS provisioning, and structured studio/office network rack configuration.",
     clientOrVenue: "IT Engineering Bench",
     imageUrl: "/src/assets/images/splint_it_workstation_1795982223206.jpg",
-  },
-];
-
-export const NEWS_DATA: NewsPost[] = [
-  {
-    id: "news-1",
-    title: "Integrated Sound System Hire & Pro Audio Sales Expansion",
-    date: "November 15, 2026",
-    category: "Announcement",
-    summary:
-      "SPLINT MEDIA expands its inventory of digital mixing consoles, PA speakers, subwoofers, amplifiers, and wireless systems for both outright sales and event hire.",
-    content:
-      "SPLINT MEDIA continues to bridge technology and creativity by expanding our professional audio division. Clients can now source studio monitors, audio interfaces, condenser and wireless microphones, power amplifiers, and digital mixing consoles for permanent purchase or book turnkey sound system hire packages with full technical engineering support.\n\nWhether outfitting a new worship space, upgrading a production studio, or staging an outdoor festival, our team provides tailored equipment recommendations, configuration, and on-site technical support.",
-    imageUrl: "/src/assets/images/splint_pro_audio_gear_1795982223983.jpg",
-    tags: ["ProAudio", "EquipmentHire", "EquipmentSales"],
-  },
-  {
-    id: "news-2",
-    title: "Multi-Camera Livestreaming & Live Multitrack Capture Suite",
-    date: "October 28, 2026",
-    category: "News",
-    summary:
-      "Our Live Recording & Media Production team now deploys synchronized multitrack audio and multi-camera video switching for conferences, concerts, and church services.",
-    content:
-      "Live events deserve broadcast-grade reliability. SPLINT MEDIA's mobile live production rig integrates isolated multitrack audio capture with multi-camera video switching and dedicated broadcast mixing.\n\nFrom corporate summits and product launches to live concert recordings and church services, clients receive both seamless live streams and clean post-production stems ready for archival or release.",
-    imageUrl: "/src/assets/images/splint_video_production_1795982223519.jpg",
-    tags: ["LiveRecording", "Livestreaming", "VideoProduction"],
-  },
-  {
-    id: "news-3",
-    title: "Studio Upgrades, Workstation Servicing & Commercial Audio Production",
-    date: "October 10, 2026",
-    category: "Event",
-    summary:
-      "Combining our IT Engineering lab and Music Production studio to keep creators, studios, and businesses operating at peak performance.",
-    content:
-      "At SPLINT MEDIA, our Computer Solutions & IT division works hand-in-hand with our Music Recording & Production team. Beyond desktop and laptop repairs, SSD/RAM upgrades, OS setup, and office networking, we supply studio-ready computers, accessories, and peripherals.\n\nBook a studio session for vocal tracking, mixing, mastering, or commercial jingles, or schedule hardware diagnostics and IT consultancy for your organization.",
-    imageUrl: "/src/assets/images/splint_it_workstation_1795982223206.jpg",
-    tags: ["ITSolutions", "MusicProduction", "TechnologyMeetsCreativity"],
   },
 ];
