@@ -62,7 +62,7 @@ export default function ContactView({
     }, 900);
   };
 
-  const whatsappBase = headerConfig?.whatsapp || "https://wa.me/254000000000";
+  const whatsappBase = headerConfig?.whatsapp || "https://wa.me/254733331346";
   const whatsappMessage = encodeURIComponent(
     `Hello SPLINT MEDIA,\n\nEnquiry Category: ${formData.subject}\nName: ${formData.name || "Visitor"}\nEmail: ${formData.email || "Not provided"}\nPhone: ${formData.phone || "Not provided"}\n\nDetails:\n${formData.message || "I would like more information and a quote."}`
   );

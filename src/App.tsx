@@ -13,11 +13,11 @@ import ContactView from "./components/ContactView";
 import AdminView from "./components/AdminView";
 
 const DEFAULT_HEADER_CONFIG: HeaderConfig = {
-  tel: "+254 000 000 000",
+  tel: "+254 733 331 346",
   admissionsOpen: "We Connect. We Create. We Deliver.",
-  email: "info@splintmedia.example",
+  email: "info@splintmedia.co.ke",
   address: "Studio & Office Address (Update in Admin CMS)",
-  whatsapp: "https://wa.me/254000000000",
+  whatsapp: "https://wa.me/254733331346",
   facebook: "https://facebook.com",
   instagram: "https://instagram.com",
   tiktok: "https://tiktok.com",

@@ -415,7 +415,7 @@ export const HIRE_PACKAGES_DATA: EquipmentHirePackage[] = [
 export const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: "t1",
-    name: "Daniel K.",
+    name: "DR. PETE ODERA.",
     role: "Recording Artist & Producer",
     division: "Music, Live Recording & Media",
     comment:
@@ -424,7 +424,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
   },
   {
     id: "t2",
-    name: "Grace M.",
+    name: "MR. EDWIN MOINDI.",
     role: "Corporate Events Coordinator",
     division: "Sound Hire & Event Production",
     comment:
@@ -433,7 +433,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
   },
   {
     id: "t3",
-    name: "Brian O.",
+    name: "PST. JOHNSON KITUKU",
     role: "Operations Lead",
     division: "Computer Solutions & IT",
     comment:
